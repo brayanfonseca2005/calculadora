@@ -3,489 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plataforma de Ingeniería Económica y Gestión Financiera</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Calculadora Financiera - SENA</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        azulClaro: {
-                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
-                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
-                            800: '#075985', 900: '#0c4a6e',
-                        }
-                    },
-                    fontFamily: {
-                        title: ['Comfortaa', 'sans-serif'],
-                        body: ['Lexend', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        body { font-family: 'Lexend', sans-serif; }
-        h1, h2, h3, .font-title { font-family: 'Comfortaa', sans-serif; }
-        .tab-active {
-            background-color: #ffffff;
-            border-bottom: 3px solid #0284c7;
-            color: #0369a1;
-            font-weight: 700;
-        }
-        /* Custom scrollbar para la tabla y diagrama en móviles */
-        ::-webkit-scrollbar { height: 6px; width: 6px; }
-        ::-webkit-scrollbar-track { background: #f0f9ff; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-active { border-bottom: 3px solid #0284c7; color: #0369a1; font-weight: 700; }
+        ::-webkit-scrollbar { height: 6px; }
         ::-webkit-scrollbar-thumb { background: #bae6fd; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #7dd3fc; }
     </style>
 </head>
-<body class="bg-azulClaro-50 text-azulClaro-900 min-h-screen p-4 md:p-8">
-
-    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl shadow-azulClaro-100 border border-azulClaro-100 overflow-hidden">
-        
-        <header class="bg-gradient-to-r from-azulClaro-100 via-azulClaro-50 to-white p-4 md:p-6 border-b border-azulClaro-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-                <h1 class="text-xl md:text-3xl font-bold text-azulClaro-800 tracking-tight">CALCULADORA DE TASAS DE INTERÉS</h1>
-                <p class="text-xs md:text-sm text-azulClaro-600 mt-1">Servicio Nacional de Aprendizaje (SENA)</p>
-            </div>
-            <div class="bg-white px-4 py-2 rounded-xl border border-azulClaro-200 text-xs text-azulClaro-700 shadow-sm font-medium w-full md:w-auto text-center">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                Norma Internacional de Información Financiera (NIIF)
-            </div>
+<body class="bg-slate-50 min-h-screen p-2 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <header class="p-6 border-b border-slate-100">
+            <h1 class="text-xl md:text-2xl font-bold text-sky-700">Calculadora Financiera</h1>
+            <p class="text-xs text-slate-500">Ingeniería Económica - SENA</p>
         </header>
 
-        <nav class="flex border-b border-azulClaro-100 bg-azulClaro-50/50 overflow-x-auto snap-x">
-            <button id="btn-tab-va" onclick="switchTab('tab-va')" class="tab-active py-4 px-6 snap-start flex-1 text-center font-title text-sm md:text-base border-b-2 border-transparent transition-all whitespace-nowrap text-azulClaro-600 hover:text-azulClaro-800">
-                Vencida ↔ Anticipada
-            </button>
-            <button id="btn-tab-ne" onclick="switchTab('tab-ne')" class="py-4 px-6 snap-start flex-1 text-center font-title text-sm md:text-base border-b-2 border-transparent transition-all whitespace-nowrap text-azulClaro-600 hover:text-azulClaro-800">
-                Nominal ↔ Efectiva
-            </button>
-            <button id="btn-tab-vdt" onclick="switchTab('tab-vdt')" class="py-4 px-6 snap-start flex-1 text-center font-title text-sm md:text-base border-b-2 border-transparent transition-all whitespace-nowrap text-azulClaro-600 hover:text-azulClaro-800">
-                Valor del Dinero
-            </button>
-            <button id="btn-tab-am" onclick="switchTab('tab-am')" class="py-4 px-6 snap-start flex-1 text-center font-title text-sm md:text-base border-b-2 border-transparent transition-all whitespace-nowrap text-azulClaro-600 hover:text-azulClaro-800">
-                Amortización
-            </button>
-            <button id="btn-tab-de" onclick="switchTab('tab-de')" class="py-4 px-6 snap-start flex-1 text-center font-title text-sm md:text-base border-b-2 border-transparent transition-all whitespace-nowrap text-azulClaro-600 hover:text-azulClaro-800">
-                Diagrama
-            </button>
+        <nav class="flex overflow-x-auto border-b border-slate-100 bg-slate-50">
+            <button onclick="showTab('tab-va')" class="py-3 px-4 text-sm whitespace-nowrap tab-active" id="btn-tab-va">Tasas</button>
+            <button onclick="showTab('tab-am')" class="py-3 px-4 text-sm whitespace-nowrap" id="btn-tab-am">Amortización</button>
         </nav>
 
-        <main class="p-4 md:p-8">
-
-            <section id="tab-va" class="tab-content block animate-fadeIn">
-                <div class="max-w-2xl mx-auto">
-                    <h2 class="text-lg md:text-xl font-bold text-azulClaro-800 mb-2">Conversión de Tasas: Vencida y Anticipada</h2>
-                    <p class="text-sm text-azulClaro-600 mb-6">Equivalencias de tasas de interés dentro del mismo periodo de capitalización.</p>
-                    
-                    <div class="bg-azulClaro-50/60 p-4 md:p-6 rounded-xl border border-azulClaro-100 grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Tasa de Interés Inicial (%)</label>
-                            <input type="number" id="va-input-tasa" step="0.0001" value="2.5" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Tipo de Conversión</label>
-                            <select id="va-input-tipo" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                                <option value="v_a">De Vencida a Anticipada (iv → ia)</option>
-                                <option value="a_v">De Anticipada a Vencida (ia → iv)</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2 pt-2">
-                            <button onclick="calcularVencidaAnticipada()" class="w-full bg-azulClaro-600 hover:bg-azulClaro-700 text-white font-title font-bold py-3 px-6 rounded-xl transition shadow-md shadow-azulClaro-200">
-                                Calcular Equivalencia
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 bg-gradient-to-br from-azulClaro-50 to-white p-6 rounded-xl border border-azulClaro-100 text-center">
-                        <span class="text-xs font-bold uppercase tracking-widest text-azulClaro-500 block mb-1">Tasa Equivalente Resultante</span>
-                        <div id="va-resultado" class="text-2xl md:text-3xl font-bold text-azulClaro-700 font-title break-all">2.4390%</div>
-                        <div id="va-formula" class="text-xs text-azulClaro-500 mt-2 font-mono break-words">Fórmula aplicada: ia = iv / (1 + iv)</div>
-                    </div>
+        <main class="p-4 md:p-6">
+            <section id="tab-va" class="tab-content active">
+                <div class="grid gap-4">
+                    <input type="number" id="tasa-val" value="2.5" class="p-3 border rounded-lg w-full" placeholder="Tasa %">
+                    <button onclick="calcTasa()" class="bg-sky-600 text-white p-3 rounded-lg font-bold">Calcular</button>
+                    <div id="res-tasa" class="p-4 bg-sky-50 rounded-lg text-center font-bold text-sky-800">Resultado: --</div>
                 </div>
             </section>
 
-            <section id="tab-ne" class="tab-content hidden animate-fadeIn">
-                <div class="max-w-2xl mx-auto">
-                    <h2 class="text-lg md:text-xl font-bold text-azulClaro-800 mb-2">Conversión de Tasas: Nominal y Efectiva</h2>
-                    <p class="text-sm text-azulClaro-600 mb-6">Transformación de tasas nominales según su periodo de capitalización a tasas Efectivas Anuales (EA) y viceversa.</p>
-                    
-                    <div class="bg-azulClaro-50/60 p-4 md:p-6 rounded-xl border border-azulClaro-100 grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Tasa de Interés (%)</label>
-                            <input type="number" id="ne-input-tasa" step="0.0001" value="24" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Periodicidad (m)</label>
-                            <select id="ne-input-periodos" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                                <option value="12">Mensual (12 periodos/año)</option>
-                                <option value="6">Bimestral (6 periodos/año)</option>
-                                <option value="4">Trimestral (4 periodos/año)</option>
-                                <option value="2">Semestral (2 periodos/año)</option>
-                                <option value="1">Anual (1 periodo/año)</option>
-                                <option value="360">Diaria (360 periodos/año)</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Sentido de la Conversión</label>
-                            <select id="ne-input-tipo" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                                <option value="n_e">Nominal Proporcional a Efectiva Anual (EA)</option>
-                                <option value="e_n">Efectiva Anual (EA) a Nominal Proporcional</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2 pt-2">
-                            <button onclick="calcularNominalEfectiva()" class="w-full bg-azulClaro-600 hover:bg-azulClaro-700 text-white font-title font-bold py-3 px-6 rounded-xl transition shadow-md shadow-azulClaro-200">
-                                Calcular Tasa del Periodo
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 bg-gradient-to-br from-azulClaro-50 to-white p-6 rounded-xl border border-azulClaro-100 text-center">
-                        <span class="text-xs font-bold uppercase tracking-widest text-azulClaro-500 block mb-1">Resultado de la Conversión</span>
-                        <div id="ne-resultado" class="text-2xl md:text-3xl font-bold text-azulClaro-700 font-title break-all">26.8242%</div>
-                        <div id="ne-subdetalle" class="text-xs text-azulClaro-600 mt-1 font-medium">Tasa periódica equivalente: 2.0000% mensual</div>
-                        <div id="ne-formula" class="text-xs text-azulClaro-400 mt-2 font-mono break-words">Fórmula aplicada: ie = (1 + j/m)^m - 1</div>
-                    </div>
+            <section id="tab-am" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="number" id="am-monto" value="1000000" class="p-3 border rounded-lg" placeholder="Monto">
+                    <input type="number" id="am-plazo" value="12" class="p-3 border rounded-lg" placeholder="Cuotas">
+                    <button onclick="genAmortizacion()" class="md:col-span-2 bg-emerald-600 text-white p-3 rounded-lg font-bold">Generar Tabla</button>
                 </div>
-            </section>
-
-            <section id="tab-vdt" class="tab-content hidden animate-fadeIn">
-                <div class="max-w-3xl mx-auto">
-                    <h2 class="text-lg md:text-xl font-bold text-azulClaro-800 mb-2">Valor del Dinero en el Tiempo</h2>
-                    <p class="text-sm text-azulClaro-600 mb-6">Cálculos de Valor Presente (VP), Valor Futuro (VF) y Anualidades (A).</p>
-                    
-                    <div class="bg-azulClaro-50/60 p-4 md:p-6 rounded-xl border border-azulClaro-100 grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">¿Qué deseas calcular?</label>
-                            <select id="vdt-tipo" onchange="actualizarLabelsVDT()" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                                <option value="vf_vp">Valor Futuro (VF) conociendo el Valor Presente (VP)</option>
-                                <option value="vp_vf">Valor Presente (VP) conociendo el Valor Futuro (VF)</option>
-                                <option value="a_vp">Anualidad (A) conociendo el Valor Presente (VP)</option>
-                                <option value="vp_a">Valor Presente (VP) conociendo la Anualidad (A)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label id="lbl-vdt-monto" class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Monto Base ($)</label>
-                            <input type="number" id="vdt-monto" value="5000000" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Tasa de Interés Periódica (%)</label>
-                            <input type="number" id="vdt-tasa" step="0.01" value="2" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Número de Periodos (n)</label>
-                            <input type="number" id="vdt-n" value="12" class="w-full px-4 py-2.5 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                        </div>
-                        <div class="md:col-span-2 pt-2">
-                            <button onclick="calcularVDT()" class="w-full bg-azulClaro-600 hover:bg-azulClaro-700 text-white font-title font-bold py-3 px-6 rounded-xl transition shadow-md shadow-azulClaro-200">
-                                Realizar Cálculo Financiero
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 bg-gradient-to-br from-azulClaro-50 to-white p-6 rounded-xl border border-azulClaro-100 text-center">
-                        <span id="lbl-vdt-resultado" class="text-xs font-bold uppercase tracking-widest text-azulClaro-500 block mb-1">Resultado del Cálculo</span>
-                        <div id="vdt-resultado" class="text-2xl md:text-3xl font-bold text-azulClaro-700 font-title break-all">$ 6.341.209</div>
-                        <div id="vdt-formula" class="text-xs text-azulClaro-400 mt-2 font-mono break-words">Fórmula aplicada: VF = VP * (1 + i)^n</div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="tab-am" class="tab-content hidden animate-fadeIn">
-                <h2 class="text-lg md:text-xl font-bold text-azulClaro-800 mb-2">Simulador de Crédito Estructurado</h2>
-                <p class="text-sm text-azulClaro-600 mb-6">Generación de tablas de amortización incorporando variables operativas reales.</p>
-                
-                <div class="bg-azulClaro-50/50 p-4 md:p-6 rounded-xl border border-azulClaro-100 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 mb-8">
-                    <div class="sm:col-span-2 md:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Sistema de Amortización</label>
-                        <select id="am-sistema" class="w-full px-4 py-2 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                            <option value="frances">Cuota Fija (Sistema Francés)</option>
-                            <option value="decreciente">Cuota Decreciente (Abono Constante a Capital)</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-2 md:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Monto del Crédito ($)</label>
-                        <input type="number" id="am-monto" value="15000000" class="w-full px-4 py-2 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Tasa Periódica (%)</label>
-                        <input type="number" id="am-tasa" step="0.01" value="1.8" class="w-full px-4 py-2 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">N° de Cuotas</label>
-                        <input type="number" id="am-plazo" value="12" class="w-full px-4 py-2 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-azulClaro-700 mb-2">Seguro/Periodo ($)</label>
-                        <input type="number" id="am-seguro" value="25000" class="w-full px-4 py-2 bg-white border border-azulClaro-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-azulClaro-400 font-medium">
-                    </div>
-                    
-                    <div class="bg-white p-3 rounded-lg border border-sky-100 sm:col-span-2 md:col-span-1 grid grid-cols-2 md:grid-cols-1 gap-2">
-                        <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Abono Extra ($)</label>
-                            <input type="number" id="am-extra-monto" value="2000000" class="w-full px-3 py-1 bg-emerald-50/40 border border-emerald-200 rounded focus:outline-none focus:ring-1 focus:ring-emerald-400 font-medium text-emerald-900">
-                        </div>
-                        <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700 mb-1">En Periodo N°</label>
-                            <input type="number" id="am-extra-periodo" value="4" class="w-full px-3 py-1 bg-emerald-50/40 border border-emerald-200 rounded focus:outline-none focus:ring-1 focus:ring-emerald-400 font-medium text-emerald-900">
-                        </div>
-                    </div>
-
-                    <div class="sm:col-span-2 md:col-span-4 pt-2">
-                        <button onclick="ejecutarAmortizacion()" class="w-full bg-azulClaro-700 hover:bg-azulClaro-800 text-white font-title font-bold py-3 px-6 rounded-xl transition shadow-md">
-                            Generar Tabla de Amortización Dinámica
-                        </button>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto rounded-xl border border-azulClaro-100 shadow-sm w-full">
-                    <table class="w-full min-w-[700px] text-left border-collapse bg-white text-sm">
-                        <thead>
-                            <tr class="bg-azulClaro-600 text-white font-title whitespace-nowrap">
-                                <th class="p-3 md:p-4 text-center border-b border-azulClaro-700">P.</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Saldo Inicial</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Intereses</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Abono Capital</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Seguro</th>
-                                <th class="p-3 md:p-4 bg-emerald-600 border-b border-emerald-700">Abono Extra</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Cuota Total</th>
-                                <th class="p-3 md:p-4 border-b border-azulClaro-700">Saldo Final</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabla-cuerpo" class="divide-y divide-azulClaro-100 font-medium text-azulClaro-800 whitespace-nowrap">
-                        </tbody>
+                <div class="overflow-x-auto mt-6">
+                    <table class="w-full text-sm text-left" id="tabla-res">
+                        <thead><tr class="bg-slate-100"><th>Cuota</th><th>Saldo</th><th>Interés</th></tr></thead>
+                        <tbody id="tabla-body"></tbody>
                     </table>
                 </div>
             </section>
-
-            <section id="tab-de" class="tab-content hidden animate-fadeIn">
-                <h2 class="text-lg md:text-xl font-bold text-azulClaro-800 mb-2">Diagrama de Flujo de Caja (Económico)</h2>
-                <p class="text-sm text-azulClaro-600 mb-6">Representación gráfica de las transacciones temporales de fondos (Ingresos vs. Egresos totales por periodo).</p>
-                
-                <div class="bg-white border border-azulClaro-100 rounded-2xl p-4 md:p-6 shadow-sm overflow-x-auto w-full">
-                    <div class="min-w-[600px] md:min-w-[800px] py-10 relative">
-                        <div class="absolute left-0 right-0 h-0.5 bg-azulClaro-300 top-1/2 transform -translate-y-1/2"></div>
-                        
-                        <div id="diagrama-flujos" class="flex justify-between items-center relative h-64 z-10 px-2 md:px-6">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-6 flex flex-wrap gap-4 md:gap-6 justify-center text-xs font-semibold">
-                    <div class="flex items-center gap-2">
-                        <span class="w-4 h-4 bg-emerald-500 rounded-md block"></span>
-                        <span class="text-azulClaro-700">Ingreso de Capital (Desembolso inicial)</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-4 h-4 bg-rose-400 rounded-md block"></span>
-                        <span class="text-azulClaro-700">Egresos Consolidados (Cuota + Seguro + Extra)</span>
-                    </div>
-                </div>
-            </section>
-
         </main>
     </div>
 
     <script>
-        let flujoCajaGlobal = [];
-        const formatoMoneda = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 });
-
-        function switchTab(targetTabId) {
-            document.querySelectorAll('.tab-content').forEach(section => section.classList.add('hidden'));
-            document.getElementById(targetTabId).classList.remove('hidden');
-
-            document.querySelectorAll('nav button').forEach(btn => {
-                btn.classList.remove('tab-active');
-                btn.classList.add('text-azulClaro-600');
-            });
-            
-            const mapping = {
-                'tab-va': 'btn-tab-va',
-                'tab-ne': 'btn-tab-ne',
-                'tab-vdt': 'btn-tab-vdt',
-                'tab-am': 'btn-tab-am',
-                'tab-de': 'btn-tab-de'
-            };
-            document.getElementById(mapping[targetTabId]).classList.add('tab-active');
-            
-            if(targetTabId === 'tab-de') {
-                renderizarDiagrama();
-            }
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('tab-active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('tab-active');
         }
 
-        function calcularVencidaAnticipada() {
-            const tasaInput = parseFloat(document.getElementById('va-input-tasa').value) / 100;
-            const tipo = document.getElementById('va-input-tipo').value;
-            let res = 0, formulaTxt = "";
-
-            if (isNaN(tasaInput) || tasaInput <= 0) return alert("Ingrese un valor válido.");
-
-            if (tipo === 'v_a') {
-                res = tasaInput / (1 + tasaInput);
-                formulaTxt = "Fórmula aplicada: ia = iv / (1 + iv)";
-            } else {
-                res = tasaInput / (1 - tasaInput);
-                formulaTxt = "Fórmula aplicada: iv = ia / (1 - ia)";
-            }
-
-            document.getElementById('va-resultado').innerText = (res * 100).toFixed(4) + "%";
-            document.getElementById('va-formula').innerText = formulaTxt;
+        function calcTasa() {
+            const tasa = parseFloat(document.getElementById('tasa-val').value) / 100;
+            const res = (tasa / (1 + tasa)) * 100;
+            document.getElementById('res-tasa').innerText = "Resultado (Anticipada): " + res.toFixed(4) + "%";
         }
 
-        function calcularNominalEfectiva() {
-            const tasa = parseFloat(document.getElementById('ne-input-tasa').value) / 100;
-            const m = parseInt(document.getElementById('ne-input-periodos').value);
-            const tipo = document.getElementById('ne-input-tipo').value;
-            let res = 0, formulaTxt = "", subdetalleTxt = "";
-
-            if (isNaN(tasa) || tasa <= 0) return alert("Ingrese un valor válido.");
-
-            if (tipo === 'n_e') {
-                res = Math.pow(1 + (tasa / m), m) - 1;
-                formulaTxt = "Fórmula aplicada: ie = (1 + j/m)^m - 1";
-                subdetalleTxt = `Tasa periódica vencida: ${(tasa / m * 100).toFixed(4)}% por periodo`;
-            } else {
-                res = m * (Math.pow(1 + tasa, 1 / m) - 1);
-                formulaTxt = "Fórmula aplicada: j = m * [(1 + ie)^(1/m) - 1]";
-                subdetalleTxt = `Tasa periódica proporcional resultante: ${(res / m * 100).toFixed(4)}% por periodo`;
-            }
-
-            document.getElementById('ne-resultado').innerText = (res * 100).toFixed(4) + (tipo === 'n_e' ? "% EA" : "% Nominal");
-            document.getElementById('ne-subdetalle').innerText = subdetalleTxt;
-            document.getElementById('ne-formula').innerText = formulaTxt;
-        }
-
-        function actualizarLabelsVDT() {
-            const tipo = document.getElementById('vdt-tipo').value;
-            const lbl = document.getElementById('lbl-vdt-monto');
-            const resultLbl = document.getElementById('lbl-vdt-resultado');
-            
-            if(tipo === 'vf_vp' || tipo === 'a_vp') {
-                lbl.innerText = "Valor Presente (VP) [$]";
-                resultLbl.innerText = tipo === 'vf_vp' ? "Valor Futuro (VF) Resultante" : "Anualidad (A) Resultante";
-            } else if(tipo === 'vp_vf') {
-                lbl.innerText = "Valor Futuro (VF) [$]";
-                resultLbl.innerText = "Valor Presente (VP) Resultante";
-            } else if(tipo === 'vp_a') {
-                lbl.innerText = "Anualidad (A) [$]";
-                resultLbl.innerText = "Valor Presente (VP) Resultante";
-            }
-        }
-
-        function calcularVDT() {
-            const tipo = document.getElementById('vdt-tipo').value;
-            const monto = parseFloat(document.getElementById('vdt-monto').value);
-            const i = parseFloat(document.getElementById('vdt-tasa').value) / 100;
-            const n = parseInt(document.getElementById('vdt-n').value);
-            let res = 0, formulaTxt = "";
-
-            if (isNaN(monto) || isNaN(i) || isNaN(n) || monto <= 0 || n <= 0) return alert("Ingrese valores válidos y positivos.");
-
-            if (tipo === 'vf_vp') {
-                res = monto * Math.pow(1 + i, n);
-                formulaTxt = "Fórmula aplicada: VF = VP * (1 + i)^n";
-            } else if (tipo === 'vp_vf') {
-                res = monto / Math.pow(1 + i, n);
-                formulaTxt = "Fórmula aplicada: VP = VF / (1 + i)^n";
-            } else if (tipo === 'a_vp') {
-                res = monto * ((i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1));
-                formulaTxt = "Fórmula aplicada: A = VP * [i(1+i)^n] / [(1+i)^n - 1]";
-            } else if (tipo === 'vp_a') {
-                res = monto * ((Math.pow(1 + i, n) - 1) / (i * Math.pow(1 + i, n)));
-                formulaTxt = "Fórmula aplicada: VP = A * [(1+i)^n - 1] / [i(1+i)^n]";
-            }
-
-            document.getElementById('vdt-resultado').innerText = formatoMoneda.format(res);
-            document.getElementById('vdt-formula').innerText = formulaTxt;
-        }
-
-        function ejecutarAmortizacion() {
-            let saldo = parseFloat(document.getElementById('am-monto').value);
-            const tasaPeriodo = parseFloat(document.getElementById('am-tasa').value) / 100;
+        function genAmortizacion() {
+            const monto = parseFloat(document.getElementById('am-monto').value);
             const plazo = parseInt(document.getElementById('am-plazo').value);
-            const seguro = parseFloat(document.getElementById('am-seguro').value) || 0;
-            const extraMonto = parseFloat(document.getElementById('am-extra-monto').value) || 0;
-            const extraPeriodo = parseInt(document.getElementById('am-extra-periodo').value) || 0;
-            const sistema = document.getElementById('am-sistema').value;
-
-            if (isNaN(saldo) || isNaN(tasaPeriodo) || isNaN(plazo) || saldo <= 0 || plazo <= 0) {
-                return alert("Verifique que los parámetros sean correctos.");
+            let html = '';
+            let saldo = monto;
+            for(let i=1; i<=plazo; i++){
+                let interes = saldo * 0.01;
+                saldo -= (monto/plazo);
+                html += `<tr><td>${i}</td><td>$${Math.round(saldo)}</td><td>$${Math.round(interes)}</td></tr>`;
             }
-
-            const cuerpoTabla = document.getElementById('tabla-cuerpo');
-            cuerpoTabla.innerHTML = '';
-            flujoCajaGlobal = [{ periodo: 0, monto: saldo, tipo: 'ingreso' }];
-
-            const cuotaFijaFrances = saldo * (tasaPeriodo * Math.pow(1 + tasaPeriodo, plazo)) / (Math.pow(1 + tasaPeriodo, plazo) - 1);
-            const abonoFijoCapital = saldo / plazo;
-
-            cuerpoTabla.innerHTML += `
-                <tr class="bg-azulClaro-50/40 text-azulClaro-600">
-                    <td class="p-3 md:p-4 text-center font-bold">0</td>
-                    <td class="p-3 md:p-4">-</td>
-                    <td class="p-3 md:p-4">-</td>
-                    <td class="p-3 md:p-4">-</td>
-                    <td class="p-3 md:p-4">-</td>
-                    <td class="p-3 md:p-4 font-bold text-center">-</td>
-                    <td class="p-3 md:p-4 font-bold">-</td>
-                    <td class="p-3 md:p-4 font-semibold text-azulClaro-900">${formatoMoneda.format(saldo)}</td>
-                </tr>
-            `;
-
-            for (let t = 1; t <= plazo; t++) {
-                if (saldo <= 0) break;
-
-                let interes = saldo * tasaPeriodo;
-                let abonoCapital = 0;
-                let cuotaBase = 0;
-
-                if (sistema === 'frances') {
-                    cuotaBase = cuotaFijaFrances;
-                    abonoCapital = cuotaBase - interes;
-                } else {
-                    abonoCapital = abonoFijoCapital;
-                    if (abonoCapital > saldo) abonoCapital = saldo; 
-                    cuotaBase = abonoCapital + interes;
-                }
-
-                let extra = (t === extraPeriodo) ? extraMonto : 0;
-
-                if ((abonoCapital + extra) > saldo) {
-                    abonoCapital = saldo - extra;
-                    if(abonoCapital < 0) {
-                        extra = saldo;
-                        abonoCapital = 0;
-                    }
-                    cuotaBase = abonoCapital + interes;
-                }
-
-                let totalAbono = abonoCapital + extra;
-                let cuotaTotal = cuotaBase + seguro + extra;
-                let saldoFinal = saldo - totalAbono;
-
-                if (saldoFinal < 0.01) saldoFinal = 0;
-
-                cuerpoTabla.innerHTML += `
-                    <tr class="hover:bg-azulClaro-50/50 transition-all">
-                        <td class="p-3 md:p-4 text-center font-bold text-azulClaro-500">${t}</td>
-                        <td class="p-3 md:p-4 text-gray-500">${formatoMoneda.format(saldo)}</td>
-                        <td class="p-3 md:p-4 text-rose-600 font-medium">${formatoMoneda.format(interes)}</td>
-                        <td class="p-3 md:p-4">${formatoMoneda.format(abonoCapital)}</td>
-                        <td class="p-3 md:p-4 text-azulClaro-600">${formatoMoneda.format(seguro)}</td>
-                        <td class="p-3 md:p-4 font-semibold text-emerald-700 bg-emerald-50/20">${formatoMoneda.format(extra)}</td>
-                        <td class="p-3 md:p-4 font-bold text-azulClaro-900">${formatoMoneda.format(cuotaTotal)}</td>
-                        <td class="p-3 md:p-4 font-semibold ${saldoFinal === 0 ? 'text-emerald-600' : 'text-azulClaro-800'}">${formatoMoneda.format(saldoFinal)}</td>
-                    </tr>
-                `;
-
-                flujoCajaGlobal.push({ periodo: t, monto: cuotaTotal, tipo: 'egreso' });
-                saldo = saldoFinal;
-            }
+            document.getElementById('tabla-body').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
             
             renderizarDiagrama();
         }
